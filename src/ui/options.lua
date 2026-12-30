@@ -1,8 +1,8 @@
 window.create("OPTIONS", function(player, var)
 	local x = 200
-	local y = 100
+	local y = 90
 	local width = 400
-	local height = 200
+	local height = 220
 	-- janela
 	ui.addTextArea(100, "", player, x, y, width, height, 0x573926, 0x573926, alpha, true)
 	ui.addTextArea(101, "", player, x+1, y+1, width-2, height-2, 0x8a583c, 0x8a583c, alpha, true)
@@ -29,9 +29,9 @@ end,
 function(player, var, page)
 	page = page or 1
 	local x = 200
-	local y = 100
+	local y = 90
 	local width = 400
-	local height = 200
+	local height = 220
 	ui.addTextArea(110, string.format("%s %s<a href='event:colorblind'>[%s]", translate(player, "SET_COLORBLIND"), PLAYER[player].colorBlind and "<vp>" or "<r>", translate(player, PLAYER[player].colorBlind and "YES" or "NO")), player, x+5, y+60, width-10, nil, 0, 0, 0, true)
 	ui.addTextArea(111, string.format("%s %s<a href='event:bell'>[%s]", translate(player, "SET_BELL"), PLAYER[player].bell and "<vp>" or "<r>", translate(player, PLAYER[player].bell and "YES" or "NO")), player, x+5, y+80, width-10, nil, 0, 0, 0, true)
 	ui.addTextArea(112, string.format("%s %s<a href='event:shadow'>[%s]", translate(player, "SET_SHADOW"), PLAYER[player].shadow and "<vp>" or "<r>", translate(player, PLAYER[player].shadow and "YES" or "NO")), player, x+5, y+100, width-10, nil, 0, 0, 0, true)
@@ -39,5 +39,7 @@ function(player, var, page)
 	if PLAYER[player].community then
 		ui.addTextArea(114, string.format("%s <j><a href='event:community'>[%s]", translate(player, "SET_COMMUNITY"), PLAYER[player].community:upper()), player, x+5, y+140, width-10, nil, 0, 0, 0, true)
 	end
+	local langCode = getPlayerLangCode(player)
+	ui.addTextArea(115, string.format("%s: <j><a href='event:language'>[%s]", translate(player, "SET_LANGUAGE"), LANG_NAMES[langCode] or "English"), player, x+5, y+160, width-10, nil, 0, 0, 0, true)
 	return {110,111,112,113,114,115,116,117,118,121,122}
 end)

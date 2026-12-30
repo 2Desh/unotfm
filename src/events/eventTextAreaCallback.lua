@@ -92,6 +92,9 @@ onEvent("TextAreaCallback", function(id, p, callback, ever)
 			window.close(p, "LEADERBOARD")
 		elseif arg[2] == "options" then
 			window.close(p, "OPTIONS")
+			window.close(p, "LANGUAGE")
+		elseif arg[2] == "language" then
+			window.close(p, "LANGUAGE")
 		elseif arg[2] == "custom" then
 			window.close(p, "CUSTOM")
 		elseif arg[2] == "settings2" then
@@ -230,6 +233,13 @@ onEvent("TextAreaCallback", function(id, p, callback, ever)
 	elseif arg[1] == "community" then
 		eventChatCommand(p, "community")
 		window.update(p, "OPTIONS")
+	elseif arg[1] == "language" then
+		closeAll(p, "LANGUAGE")
+		window.open(p, "LANGUAGE")
+	elseif arg[1] == "setlanguage" and arg[2] then
+		eventChatCommand(p, "language "..arg[2])
+		closeAll(p, "OPTIONS")
+		window.open(p, "OPTIONS")
 	elseif arg[1] == "party" then
 		tfm.exec.chatMessage(string.format("<vp>/room #unotfm0<b>%s</b>", p), p)
 	elseif arg[1] == "copy" then

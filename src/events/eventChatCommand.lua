@@ -228,6 +228,9 @@ onEvent("ChatCommand", function(p, cmd)
 	elseif arg[1] == "color" then
 		if PLAYER[p] then
 			PLAYER[p].colorBlind = not PLAYER[p].colorBlind
+			if updateColorTrafficColorBlind then
+				updateColorTrafficColorBlind(p)
+			end
 			saveData(p)
 		end
 	elseif arg[1] == "bell" then
@@ -251,6 +254,16 @@ onEvent("ChatCommand", function(p, cmd)
 			PLAYER[p].community = conv[PLAYER[p].community]
 			ui.addTextArea(4001, string.format("<b><a href='event:menu'>%s</a>", translate(p, "MENU")), p, 5, 380, nil, 20, 0x324650, nil, 1, true)
 			saveData(p)
+		end
+	elseif arg[1] == "language" then
+		if PLAYER[p] and arg[2] then
+			local code = arg[2]:lower()
+			if code == "auto" or LANGT[code] then
+				PLAYER[p].language = code
+				ui.addTextArea(4001, string.format("<p align='center'><b><a href='event:menu'>%s</a>", translate(p, "MENU")), p, 5, 380, 80, 20, 0x324650, nil, 1, true)
+				ui.addTextArea(4002, string.format("<p align='center'><b><a href='event:openinventory'>%s</a>", translate(p, "INVENTORY")), p, 715, 380, 80, 20, 0x324650, nil, 1, true)
+				saveData(p)
+			end
 		end
 	elseif arg[1] == "set2" then
 		window.open(p, "SETTINGS2")

@@ -40,11 +40,12 @@ onEvent("Keyboard", function(p, key, down, x, y)
 			window.close(p, "SETTINGS3")
 		end
 	elseif key == 79 then
-		if not window.isOpened(p, "OPTIONS") then
+		if not window.isOpened(p, "OPTIONS") and not window.isOpened(p, "LANGUAGE") then
 			closeAll(p, "OPTIONS")
 			window.open(p, "OPTIONS")
 		else
 			window.close(p, "OPTIONS")
+			window.close(p, "LANGUAGE")
 		end
 	elseif key == 80 then
 		if not window.isOpened(p, "PROFILE") then

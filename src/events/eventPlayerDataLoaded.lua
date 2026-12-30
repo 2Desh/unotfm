@@ -35,8 +35,12 @@ onEvent("PlayerDataLoaded", function(p, data)
 			PLAYER[p].shadow = stats.shadow ~= "0"
 			PLAYER[p].challengePopup = stats.challengePopup ~= "0"
 			PLAYER[p].colorBlind = stats.colorblind == "1" or false
+			if PLAYER[p].colorBlind and ROUND and ROUND.colorTrafficList and updateColorTrafficColorBlind then
+				updateColorTrafficColorBlind(p)
+			end
 			PLAYER[p].bell = stats.bell == "1" or false
 			PLAYER[p].community = stats.community or "auto"
+			PLAYER[p].language = stats.language or "auto"
 			--PLAYER[p].match = stats.match or "x"
 			PLAYER[p].challenge = stats.challenge and tonumber(stats.challenge) or 0
 			PLAYER[p].pencil = stats.pencil and tonumber(stats.pencil) or 0

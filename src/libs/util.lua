@@ -112,6 +112,30 @@ end
 ]]--
 
 LANGT = {en=1, br=2, fr=3, ru=4, es=5, cn=6, pl=7, hu=8, tr=9}
+LANG_NAMES = {
+	auto = "Auto",
+	en = "English",
+	ru = "Русский",
+	br = "Português",
+	fr = "Français",
+	es = "Español",
+	pl = "Polski",
+	hu = "Magyar",
+	tr = "Türkçe",
+	cn = "中文",
+}
+function getPlayerLangCode(p)
+	local lang = PLAYER[p] and PLAYER[p].language
+	if lang and lang ~= "auto" and LANGT[lang] then
+		return lang
+	end
+	local cmm = PLAYER[p] and PLAYER[p].community or "auto"
+	cmm = cmm == "auto" and tfm.get.room.playerList[p] and tfm.get.room.playerList[p].community or cmm
+	if cmm and LANGT[cmm] then
+		return cmm
+	end
+	return "en"
+end
 function translate(p, k, a, b, c, d, e)
 	if not k then
 		return "#ERROR"
@@ -119,9 +143,7 @@ function translate(p, k, a, b, c, d, e)
 	if not LANG[k] then 
 		return "$"..k
 	end
-	local cmm = PLAYER[p] and PLAYER[p].community or "auto"
-	cmm = cmm == "auto" and tfm.get.room.playerList[p] and tfm.get.room.playerList[p].community or cmm
-	cmm = LANGT[cmm] or 1
+	local cmm = LANGT[getPlayerLangCode(p)] or 1
 	cmm = (not LANG[k][cmm] or LANG[k][cmm] == "") and 1 or cmm
 	return a and string.format(LANG[k][cmm], a, b, c, d, e) or LANG[k][cmm]
 end

@@ -150,6 +150,7 @@ function saveData(p)
 			stats.colorblind = PLAYER[p].colorBlind and "1" or "0"
 			stats.bell = PLAYER[p].bell and "1" or "0"
 			stats.community = PLAYER[p].community
+			stats.language = PLAYER[p].language
 			stats.match = PLAYER[p].match
 			stats.challenge = PLAYER[p].challenge
 			stats.team = PLAYER[p].stats.victory.team
@@ -191,6 +192,7 @@ function instanceData()
 		colorBlind = false,
 		bell = false,
 		community = "auto",
+		language = "auto",
 		challenge = 0, -- GOT throne
 		pencil = 0, -- pencil throne
 		chess = 0, -- chess throne
@@ -284,6 +286,7 @@ DATATYPE = {
 	colorBlind = {type="boolean", default="0"},
 	bell = {type="boolean", default="0"},
 	community = {type="string", default="auto"},
+	language = {type="string", default="auto"},
 	challenge = {type="number"},
 	pencil = {type="number"},
 	chess = {type="number"},

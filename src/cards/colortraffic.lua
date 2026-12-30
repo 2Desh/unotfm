@@ -1,3 +1,61 @@
+function clearColorTrafficColorBlind(p)
+	if not ROUND or not ROUND.colorTrafficColorBlindImages then
+		return
+	end
+	if p then
+		if ROUND.colorTrafficColorBlindImages[p] then
+			for _, id in pairs(ROUND.colorTrafficColorBlindImages[p]) do
+				tfm.exec.removeImage(id)
+			end
+			ROUND.colorTrafficColorBlindImages[p] = nil
+		end
+	else
+		for _, imgs in pairs(ROUND.colorTrafficColorBlindImages) do
+			for _, id in pairs(imgs) do
+				tfm.exec.removeImage(id)
+			end
+		end
+		ROUND.colorTrafficColorBlindImages = {}
+	end
+end
+
+function updateColorTrafficColorBlind(p)
+	if not ROUND then
+		return
+	end
+	clearColorTrafficColorBlind(p)
+	if not ROUND.colorTrafficList or #ROUND.colorTrafficList == 0 then
+		return
+	end
+	local side = (ROUND.portal and ROUND.portal.side) or "orange"
+	local baseX = ROUND.traffic and 210 or 265
+	ROUND.colorTrafficColorBlindImages = ROUND.colorTrafficColorBlindImages or {}
+	local targets = p and {p} or {}
+	if not p then
+		for i, v in pairs(PLAYER) do
+			if v.colorBlind and tfm.get.room.playerList[i] then
+				table.insert(targets, i)
+			end
+		end
+	end
+	for _, player in ipairs(targets) do
+		if PLAYER[player] and PLAYER[player].colorBlind and tfm.get.room.playerList[player] then
+			ROUND.colorTrafficColorBlindImages[player] = {}
+			for idx, color in ipairs(ROUND.colorTrafficList) do
+				if idx > 4 then break end
+				local colOff = math.floor((idx - 1) / 2)
+				local rowOff = (idx - 1) % 2
+				local qx = baseX - colOff * 52
+				local qy = 195 + rowOff * 50
+				local cbSprite = IMG.skin[side] and IMG.skin[side].colorBlind and IMG.skin[side].colorBlind[color] and IMG.skin[side].colorBlind[color].mini
+				if cbSprite then
+					table.insert(ROUND.colorTrafficColorBlindImages[player], tfm.exec.addImage(cbSprite, "!501", qx, qy - 25, player))
+				end
+			end
+		end
+	end
+end
+
 function clearColorTrafficDisplay()
 	if ROUND and ROUND.colorTrafficImages then
 		for i, v in pairs(ROUND.colorTrafficImages) do
@@ -7,6 +65,7 @@ function clearColorTrafficDisplay()
 	if ROUND then
 		ROUND.colorTrafficImages = {}
 	end
+	clearColorTrafficColorBlind()
 end
 
 function showColorTrafficDisplay(p)
@@ -30,6 +89,7 @@ function showColorTrafficDisplay(p)
 			table.insert(ROUND.colorTrafficImages, tfm.exec.addImage(sprite, "!500", qx, qy, p))
 		end
 	end
+	updateColorTrafficColorBlind(p)
 end
 
 function colortraffic(n)
@@ -45,6 +105,31 @@ function colortraffic(n)
 		local c = table.remove(pool, math.random(#pool))
 		table.insert(chosen, c)
 		chosenMap[c] = true
+	end
+	if ROUND.colorTraffic and #pool > 0 then
+		local prevCount = 0
+		for _, v in pairs(ROUND.colorTraffic) do
+			if v then
+				prevCount = prevCount + 1
+			end
+		end
+		if prevCount == count then
+			local sameAsPrev = true
+			for _, c in ipairs(chosen) do
+				if not ROUND.colorTraffic[c] then
+					sameAsPrev = false
+					break
+				end
+			end
+			if sameAsPrev then
+				local replaceIdx = math.random(#chosen)
+				local oldColor = chosen[replaceIdx]
+				local newColor = pool[math.random(#pool)]
+				chosen[replaceIdx] = newColor
+				chosenMap[oldColor] = nil
+				chosenMap[newColor] = true
+			end
+		end
 	end
 	ROUND.colorTraffic = chosenMap
 	ROUND.colorTrafficList = chosen

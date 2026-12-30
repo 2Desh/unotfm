@@ -1,3 +1,25 @@
+function clearTrafficDisplay()
+	if ROUND and ROUND.trafficImages then
+		for _, v in pairs(ROUND.trafficImages) do
+			tfm.exec.removeImage(v)
+		end
+	end
+	if ROUND then
+		ROUND.trafficImages = {}
+	end
+end
+
+function showTrafficDisplay(p)
+	if not p then
+		clearTrafficDisplay()
+	end
+	if not ROUND or not ROUND.traffic then
+		return
+	end
+	ROUND.trafficImages = ROUND.trafficImages or {}
+	table.insert(ROUND.trafficImages, tfm.exec.addImage(IMG.misc[ROUND.traffic], "!1000", 265, 195, p))
+end
+
 function oddeven(n)
 	if ROUND.gameMode.hell and ROUND.accumulated then
 		ROUND.accumulated = nil
@@ -10,10 +32,7 @@ function oddeven(n)
 	else
 		ROUND.traffic = math.random() > 0.5 and "odd" or "even"
 	end
-	if ROUND.trafficImage then
-		tfm.exec.removeImage(ROUND.trafficImage)
-	end
-	ROUND.trafficImage = tfm.exec.addImage(IMG.misc[ROUND.traffic], "!1000", 265, 195)
+	showTrafficDisplay()
 	if ROUND.colorTrafficList and showColorTrafficDisplay then
 		showColorTrafficDisplay()
 	end

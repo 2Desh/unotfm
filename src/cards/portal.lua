@@ -26,9 +26,7 @@ function portal(n)
 	if ROUND.curseImage then
 		tfm.exec.removeImage(ROUND.curseImage)
 	end
-	if ROUND.trafficImage then
-		tfm.exec.removeImage(ROUND.trafficImage)
-	end
+	clearTrafficDisplay()
 	clearColorTrafficDisplay()
 	for i, v in pairs(ROUND.chair) do
 		if v.mode ~= "DELETED" then
@@ -94,7 +92,7 @@ function portal(n)
 		showRules(i)
 	end
 	if ROUND.traffic then
-		ROUND.trafficImage = tfm.exec.addImage(IMG.misc[ROUND.traffic], "!1000", 265, 195)
+		showTrafficDisplay()
 	end
 	if ROUND.colorTrafficList then
 		showColorTrafficDisplay()
